@@ -1,0 +1,480 @@
+/* =====================================================================
+    CSS CUSTOM PROPERTIES — IBM Carbon Blue Design System
+    ===================================================================== */
+
+/*
+  IBM Carbon Blue palette reference:
+    Blue  5  #eff4ff   Blue 10  #d0e2ff   Blue 20  #a6c8ff
+    Blue 30  #78a9ff   Blue 40  #4589ff   Blue 50  #0f62fe  ← primary
+    Blue 60  #0043ce   Blue 70  #002d9c   Blue 80  #001d6c
+    Blue 90  #001141   Blue 100 #000639
+*/
+:root {
+    /* ── Page chrome ── */
+    --bg:          #d0e2ff;   /* Carbon Blue-10: soft blue page wash      */
+    --surface:     #ffffff;   /* pure white card                          */
+    --surface-alt: #eff4ff;   /* Carbon Blue-5: input / cell fill         */
+    --border:      #a6c8ff;   /* Carbon Blue-20: borders                  */
+    --text:        #001d6c;   /* Carbon Blue-80: deep navy text           */
+    --muted:       #0043ce;   /* Carbon Blue-60: secondary/muted text     */
+
+    /* ── Accent / interaction ── */
+    --btn-primary: #0f62fe;   /* Carbon Blue-50: primary action           */
+    --btn-hover:   #0043ce;   /* Carbon Blue-60: hover state              */
+    --btn-danger:  #da1e28;   /* Carbon Red-50                            */
+    --btn-danger-h:#a2191f;   /* Carbon Red-60                            */
+
+    /* ── Game marks ── */
+    --x-color:     #da1e28;   /* Carbon Red-50 for X                      */
+    --o-color:     #0f62fe;   /* Carbon Blue-50 for O                     */
+
+    /* ── Win highlight ── */
+    --win-bg:      #fff1f1;
+    --win-border:  #ff832b;   /* Carbon Orange-40                         */
+
+    /* ── Settings controls (IBM-blue themed) ── */
+    --input-bg:      #eff4ff;   /* Blue-5 fill                            */
+    --input-border:  #78a9ff;   /* Blue-30                                */
+    --input-focus:   #0f62fe;   /* Blue-50 focus ring                     */
+    --input-text:    #001d6c;   /* Blue-80                                */
+    --input-label:   #0043ce;   /* Blue-60                                */
+    --select-arrow:  #0f62fe;   /* chevron colour                         */
+
+    --shadow:      0 4px 16px rgba(15, 98, 254, 0.15);
+    --radius:      10px;
+    --cell-size:   clamp(80px, 22vw, 120px);
+    --transition:  0.2s ease;
+}
+
+[data-theme="dark"] {
+    /* ── Page chrome ── */
+    --bg:          #001141;   /* Carbon Blue-90: deep navy background     */
+    --surface:     #001d6c;   /* Carbon Blue-80: card surface             */
+    --surface-alt: #002d9c;   /* Carbon Blue-70: input/cell fill          */
+    --border:      #0043ce;   /* Carbon Blue-60: borders                  */
+    --text:        #d0e2ff;   /* Carbon Blue-10: light text               */
+    --muted:       #a6c8ff;   /* Carbon Blue-20: muted text               */
+
+    /* ── Accent / interaction ── */
+    --btn-primary: #4589ff;   /* Carbon Blue-40: lighter primary          */
+    --btn-hover:   #78a9ff;   /* Carbon Blue-30: hover                    */
+    --btn-danger:  #fa4d56;   /* Carbon Red-40                            */
+    --btn-danger-h:#ff8389;   /* Carbon Red-30                            */
+
+    /* ── Game marks ── */
+    --x-color:     #ff8389;   /* Carbon Red-30                            */
+    --o-color:     #78a9ff;   /* Carbon Blue-30                           */
+
+    /* ── Win highlight ── */
+    --win-bg:      #2d1a00;
+    --win-border:  #ff832b;
+
+    /* ── Settings controls ── */
+    --input-bg:      #002d9c;   /* Blue-70                                */
+    --input-border:  #4589ff;   /* Blue-40                                */
+    --input-focus:   #78a9ff;   /* Blue-30 focus ring                     */
+    --input-text:    #d0e2ff;   /* Blue-10                                */
+    --input-label:   #a6c8ff;   /* Blue-20                                */
+    --select-arrow:  #78a9ff;
+
+    --shadow:      0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================================================
+    RESET / BASE
+    ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    /* IBM Blue gradient background — light: Blue-10 → Blue-20 */
+    background: linear-gradient(160deg, #d0e2ff 0%, #a6c8ff 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px 12px 40px;
+    transition: background var(--transition), color var(--transition);
+}
+
+[data-theme="dark"] body {
+    /* Dark: Blue-90 → Blue-80 */
+    background: linear-gradient(160deg, #001141 0%, #001d6c 100%);
+}
+
+/* =====================================================================
+    HEADER BAR
+    ===================================================================== */
+header {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* =====================================================================
+    ICON BUTTONS (theme toggle, mute)
+    ===================================================================== */
+.icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background var(--transition), border-color var(--transition);
+    color: var(--text);
+    user-select: none;
+}
+.icon-btn:hover { background: var(--surface-alt); border-color: var(--btn-primary); }
+
+/* =====================================================================
+    CARD WRAPPER
+    ===================================================================== */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    width: 100%;
+    max-width: 480px;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+/* =====================================================================
+    SETTINGS PANEL — IBM Carbon Blue themed inputs & selects
+    ===================================================================== */
+.settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+    /* Subtle IBM-blue tinted section divider */
+    background: rgba(15, 98, 254, 0.04);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 14px;
+}
+
+/* Field label — IBM Blue-60 / Blue-20 (dark) */
+.settings label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--input-label);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* ── Text inputs ── */
+.settings input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    outline: none;
+    transition:
+        border-color var(--transition),
+        box-shadow   var(--transition),
+        background   var(--transition);
+}
+
+.settings input[type="text"]:hover {
+    border-color: var(--input-focus);
+}
+
+.settings input[type="text"]:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.18);
+    background: #ffffff;
+}
+
+[data-theme="dark"] .settings input[type="text"]:focus {
+    background: var(--input-bg);
+    box-shadow: 0 0 0 3px rgba(69, 137, 255, 0.25);
+}
+
+/* ── Select dropdowns — custom chevron in IBM Blue ── */
+.settings select {
+    width: 100%;
+    padding: 8px 32px 8px 12px;
+    border: 2px solid var(--input-border);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    /* IBM blue SVG chevron */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%230f62fe' d='M8 10.5L2.5 5h11z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition:
+        border-color var(--transition),
+        box-shadow   var(--transition),
+        background-color var(--transition);
+}
+
+.settings select:hover {
+    border-color: var(--input-focus);
+}
+
+.settings select:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.18);
+}
+
+[data-theme="dark"] .settings select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2378a9ff' d='M8 10.5L2.5 5h11z'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .settings select:focus {
+    box-shadow: 0 0 0 3px rgba(69, 137, 255, 0.25);
+}
+
+.settings-full { grid-column: 1 / -1; }
+
+/* =====================================================================
+    SCORE BOARD
+    ===================================================================== */
+.scoreboard {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.score-box {
+    flex: 1;
+    text-align: center;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 6px;
+    transition: background var(--transition);
+}
+.score-box.active-player {
+    border-color: var(--btn-primary);
+    background: rgba(15, 98, 254, 0.08);  /* IBM Blue-50 tint */
+}
+
+.score-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    margin-bottom: 2px;
+}
+
+.score-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.score-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.score-box.x-box .score-value  { color: var(--x-color); }
+.score-box.o-box .score-value  { color: var(--o-color); }
+.score-box.draw-box .score-value { color: var(--muted); }
+
+/* =====================================================================
+    STATUS BAR
+    ===================================================================== */
+.status {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    min-height: 1.6rem;
+    color: var(--text);
+    transition: color var(--transition);
+}
+.status.x-turn  { color: var(--x-color); }
+.status.o-turn  { color: var(--o-color); }
+.status.draw    { color: var(--muted); }
+.status.win     { color: var(--win-border); }
+
+/* =====================================================================
+    GAME BOARD
+    ===================================================================== */
+.board-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-template-rows: repeat(3, var(--cell-size));
+    gap: 6px;
+}
+
+/* Individual cell */
+.cell {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--cell-size) * 0.48);
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+    transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform 0.1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cell:hover:not(.filled):not(.disabled) {
+    background: var(--surface);
+    border-color: var(--btn-primary);
+}
+
+.cell.filled  { cursor: default; }
+.cell.disabled { cursor: not-allowed; }
+
+/* Mark colours */
+.cell.x { color: var(--x-color); }
+.cell.o { color: var(--o-color); }
+
+/* Winning cells */
+.cell.winning {
+    background: var(--win-bg);
+    border-color: var(--win-border);
+    animation: pulse 0.6s ease 2;
+}
+
+/* Pop-in animation for placed marks */
+@keyframes popIn {
+    0%   { transform: scale(0); opacity: 0; }
+    70%  { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.cell.pop { animation: popIn 0.25s ease forwards; }
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.06); }
+}
+
+/* =====================================================================
+    ACTION BUTTONS
+    ===================================================================== */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform 0.1s ease;
+    user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+    background: var(--btn-primary);
+    color: #fff;
+}
+.btn-primary:hover { background: var(--btn-hover); }
+
+.btn-secondary {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--border); }
+
+.btn-danger {
+    background: var(--btn-danger);
+    color: #fff;
+}
+.btn-danger:hover { background: var(--btn-danger-h); }
+
+/* =====================================================================
+    AI THINKING INDICATOR
+    ===================================================================== */
+.ai-thinking {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-height: 18px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+/* =====================================================================
+    FOOTER
+    ===================================================================== */
+footer {
+    margin-top: 28px;
+    font-size: 0.73rem;
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    width: 100%;
+    max-width: 480px;
+}
+
+/* =====================================================================
+    RESPONSIVE TWEAKS
+    ===================================================================== */
+@media (max-width: 360px) {
+    .settings { grid-template-columns: 1fr; }
+    .settings-full { grid-column: 1; }
+}
